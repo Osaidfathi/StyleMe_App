@@ -49,7 +49,7 @@ with app.app_context():
 
 # ---------- Register blueprints under /api/ prefix ----------
 # Ensure your blueprints expect to be under /api/...
-app.register_blueprint(user_bp, url_prefix="/api/user")
+app.register_blueprint(user_bp, url_prefix="/api")
 app.register_blueprint(ai_bp, url_prefix="/api/ai")
 app.register_blueprint(booking_bp, url_prefix="/api/booking")
 app.register_blueprint(salon_dashboard_bp, url_prefix="/api/salon")

@@ -10,8 +10,16 @@ def get_users():
 
 @user_bp.route('/users', methods=['POST'])
 def create_user():
-    
     data = request.json
+    if not data or not 'username' in data or not 'email' in data:
+        return jsonify({'error': 'Username and email are required'}), 400
+
+    if User.query.filter_by(username=data['username']).first() is not None:
+        return jsonify({'error': 'Username already exists'}), 409
+
+    if User.query.filter_by(email=data['email']).first() is not None:
+        return jsonify({'error': 'Email already exists'}), 409
+
     user = User(username=data['username'], email=data['email'])
     db.session.add(user)
     db.session.commit()
